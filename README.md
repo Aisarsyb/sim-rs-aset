@@ -1,59 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIM-RS Aset
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis Laravel dan Blade dengan konteks pengelolaan aset rumah sakit. Repositori ini memuat pemisahan route, controller, tampilan, dan database untuk pengembangan modul SIM-RS.
 
-## About Laravel
+## Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP dan Laravel untuk backend serta routing.
+- Blade untuk tampilan antarmuka.
+- Composer untuk dependensi PHP.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Area aplikasi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Route pada `routes/web.php` memetakan area berikut:
 
-## Learning Laravel
+| Area | Route | Controller |
+| --- | --- | --- |
+| Dashboard | `/dashboard` | `Modul6ReportController` |
+| Aset | resource `/aset` | `Modul1AssetController` |
+| Maintenance | `/maintenance` | `Modul2MaintenanceController` |
+| Kalibrasi | `/calibration` | `Modul4CalibrationController` |
+| Sumber daya dan keuangan | `/resource` | `Modul5ResourceFinanceController` |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Halaman `/` mengarahkan pengguna ke `/dashboard`. Daftar route menunjukkan struktur aplikasi; kelengkapan setiap alur perlu diperiksa dengan menjalankan proyek.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan secara lokal
 
-## Laravel Sponsors
+### 1. Ambil kode
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone https://github.com/Aisarsyb/sim-rs-aset.git
+cd sim-rs-aset
+composer install
+composer check-platform-reqs
+```
 
-### Premium Partners
+Gunakan versi PHP dan ekstensi yang memenuhi persyaratan dependensi proyek.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2. Siapkan lingkungan
 
-## Contributing
+- Siapkan berkas `.env` lokal. Jika proyek menyediakan `.env.example`, gunakan sebagai acuan.
+- Sesuaikan konfigurasi database dengan database pengembangan yang berisi data dummy.
+- Buat application key setelah berkas lingkungan tersedia:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan key:generate
+```
 
-## Code of Conduct
+Periksa isi `database/` untuk migration dan seeder yang tersedia. Jalankan migration hanya setelah koneksi mengarah ke database pengembangan yang benar:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate
+```
 
-## Security Vulnerabilities
+Jika proyek menggunakan proses build frontend, ikuti script dan dependensi yang tercantum pada manifest frontend proyek.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Jalankan server pengembangan
 
-## License
+```bash
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Buka alamat yang ditampilkan terminal, kemudian akses `/dashboard`.
+
+## Struktur kode
+
+```text
+app/          Logika aplikasi dan controller
+routes/       Pemetaan endpoint
+resources/    Tampilan dan sumber aset antarmuka
+database/     Berkas database
+public/       Aset yang disajikan web server
+config/       Konfigurasi aplikasi
+tests/        Direktori pengujian
+```
+
+## Pemeriksaan sebelum demo
+
+1. Periksa daftar endpoint dengan `php artisan route:list`.
+2. Coba alur tambah, lihat, ubah, dan hapus aset menggunakan data dummy.
+3. Periksa validasi field wajib serta penanganan data tidak ditemukan.
+4. Periksa akses dashboard dan setiap endpoint sesuai peran pengguna.
+5. Cocokkan ringkasan laporan dengan data contoh.
+
+Langkah ini merupakan rencana verifikasi, bukan laporan pengujian yang sudah lulus. Keberadaan direktori `tests/` tidak dengan sendirinya menunjukkan cakupan pengujian fitur.
+
+## Status dan batasan
+
+README ini menjelaskan struktur repositori dan titik awal untuk menjalankan aplikasi. Route yang terlihat belum menggunakan middleware autentikasi secara eksplisit di `routes/web.php`; pengaturan akses pada controller dan konfigurasi lain perlu ditinjau sebelum deployment publik.
